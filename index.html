@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>論語の地図</title>
-<meta name="claude:search" content="論語の全519項目を、竹簡を模した一覧、カテゴリマップ、サンキー図でたどる日本語のまとめサイト。篇・テーマ・人物・印で絞り込み、各章の要旨を読み、詳解記事へ移れる。場面別の名句、弟子の紹介、孔子の年表、二十篇の案内つき。深緑と竹色と朱の配色。">
+<meta name="claude:search" content="論語の全519項目を、竹簡を模した一覧、カテゴリマップ、サンキー図でたどる日本語のまとめサイト。篇・テーマ・人物・印で絞り込み、各章の要旨を読み、詳解記事へ移れる。場面別の名句、師弟・家族・主従・対立を線で結ぶ人物相関図、弟子の紹介、孔子の年表、二十篇の案内つき。深緑と竹色と朱の配色。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1f19);--ink:light-dark(#14231d,#eef3e4);--sub:light-dark(#4c5b54,#b3c2b4);--line:light-dark(#cfd8cf,#2d483e);--soft:light-dark(#f0f4e6,#142d25);--deep:#12382c;--take:#e2d596;--shu:light-dark(#c8341a,#ff8a6b);--g0:light-dark(#0f7a55,#4cc495);--g1:light-dark(#cb3d1b,#ff8a68);--g2:light-dark(#2557a7,#86b0f5);--g3:light-dark(#8a3f8f,#d696da)}
@@ -32,7 +32,7 @@ h1{font-size:clamp(40px,5.4vw,52px)}.hero p{margin-top:14px;color:#dfe6cf}
 nav{background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:4px max(12px,calc((100vw - 1200px)/2 - 12px),calc(4vw - 12px));position:sticky;top:0;z-index:9}nav a{flex:none;padding:10px 12px;text-decoration:none;white-space:nowrap;font-weight:500;font-size:15px}nav a:hover{text-decoration:underline}
 </style>
 <header class="band" id="top"><div class="hero"><div><h1>論語の地図</h1><p>二十篇・519項目を一巻の竹簡に並べました。一本の札が一篇、刻み一つが一章です。色は話題を示します。触れると要旨が読めます。</p><div class="gs" id="gs"></div></div><div id="maki"></div></div><div id="yomi" aria-live="polite"></div></header>
-<nav class="scroll" aria-label="目次"><a href="#map">カテゴリマップ</a><a href="#flow">サンキー図</a><a href="#search">全章検索</a><a href="#scene">場面で選ぶ</a><a href="#people">人物</a><a href="#life">生涯</a><a href="#books">二十篇</a><a href="#about">この地図について</a></nav>
+<nav class="scroll" aria-label="目次"><a href="#map">カテゴリマップ</a><a href="#flow">サンキー図</a><a href="#search">全章検索</a><a href="#scene">場面で選ぶ</a><a href="#relations">相関図</a><a href="#people">人物</a><a href="#life">生涯</a><a href="#books">二十篇</a><a href="#about">この地図について</a></nav>
 <style>
 #tm{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}.row{display:flex;gap:3px;height:var(--rh)}.row>div{display:flex;gap:3px;flex-basis:0}
 .tile{flex-basis:0;border:0;border-radius:3px;color:#fff;text-align:left;padding:14px;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;line-height:1.35}
@@ -60,24 +60,34 @@ nav{background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4p
 </style>
 <section class="band" id="scene"><h2>いまの自分に近い場面から読む</h2><p class="lead">よく知られた三十の言葉を、六つの場面に分けました。</p><div id="sc"></div></section>
 <style>
+#net{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,4fr);gap:18px 56px;align-items:center}
+#net svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}#net svg path{fill:none;stroke-width:2}
+.zn{background:var(--soft);border-radius:6px;padding:14px}.zn h3{font-size:18px;position:relative;z-index:2;margin-bottom:4px}.zn h4{font-size:13px;font-weight:500;color:var(--sub);margin:10px 0 6px;position:relative;z-index:2}.zc{display:grid;gap:18px}
+.nd{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nd button{position:relative;z-index:2;font-weight:500;border-radius:22px;padding:6px 14px;border-color:var(--sub)}.nd button.off{color:var(--sub);border-color:var(--line);background:var(--soft)}.nd button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.nd button.ks,.nd button.ks.off{font:400 30px/1 "Zen Antique","Noto Serif CJK JP",serif;padding:18px 26px;border-radius:40px;background:var(--deep);color:#f4f1dc;border-color:var(--deep);outline:2px solid var(--take);outline-offset:-6px}
+#rt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}#rt button{display:flex;align-items:center;gap:8px}#rt i{width:22px;height:4px;border-radius:2px}#rt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#rh{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:26px 0 8px}#rl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}#rl li{border-top:1px solid var(--line);padding:11px 0}#rl b{font-weight:700}#rl .tp{font-size:14px;font-weight:700;margin-right:8px}#rl a{font-size:14px;display:inline-block;padding:4px 12px 4px 0}
+@media(max-width:860px){#net{grid-template-columns:minmax(0,1fr);gap:18px}#net>.zc:nth-of-type(2){order:-1}.zn{padding:12px}.nd button{padding:6px 12px}#rl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="relations"><h2>孔子を中心に、師弟・家族・権力者がつながる</h2><p class="lead">関係の種類を選ぶか、人の名前を押すと、つながりが線と一覧で出ます。実線は論語の本文から読める関係、破線は『史記』など後世の伝承による関係です。</p><div id="rt"></div><div id="net"></div><div id="rh"><h3 id="rn" aria-live="polite"></h3><button id="rc" type="button" hidden>この人の章を一覧にする</button></div><ul id="rl"></ul><button id="ra" type="button" hidden>残りを表示</button></section>
+<style>
 #pp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}#pp button{display:grid;grid-template-columns:5em minmax(0,1fr) 3.2em;gap:4px 12px;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0;align-items:baseline;background:none}#pp button:hover .m{color:var(--shu)}#pp .m{font-size:21px}#pp em{font-style:normal;text-align:right;font-weight:700}#pp u{grid-column:2/-1;height:7px;background:var(--g3);text-decoration:none;border-radius:2px}#pp h3{grid-column:1/-1;margin:26px 0 10px}
 @media(max-width:760px){#pp{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="people"><h2>最も多く登場するのは、叱られ役の子路</h2><p class="lead">名前が挙がる項目の数を棒にしました。押すと、その人の章を一覧にします。</p><div id="pp"></div></section>
+<section class="band soft" id="people"><h2>最も多く登場するのは、叱られ役の子路</h2><p class="lead">名前が挙がる項目の数を棒にしました。押すと、その人の章を一覧にします。</p><div id="pp"></div></section>
 <style>
 #ag{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-bottom:32px;align-items:end}#ag div{background:var(--deep);color:#f4f1dc;padding:12px}#ag b{font:400 clamp(24px,3.4vw,40px)/1 "Zen Antique",serif;display:block}#ag span{font-size:15px}
 #ev{list-style:none;padding:0;margin:0}#ev li{display:grid;grid-template-columns:7em 6em minmax(0,1fr);gap:4px 16px;border-top:1px solid var(--line);padding:13px 0}#ev b{color:var(--shu)}
 @media(max-width:620px){#ag{grid-template-columns:repeat(3,minmax(0,1fr))}#ev li{grid-template-columns:7em minmax(0,1fr)}#ev li span:last-child{grid-column:1/-1}}
 </style>
-<section class="band soft" id="life"><h2>十五の志から、七十の自在まで</h2><p class="lead">為政篇の有名な回想と、伝記上のできごとを並べました。年代は主に『史記』にもとづく目安で、諸説あります。</p><div id="ag"></div><ol id="ev"></ol></section>
+<section class="band" id="life"><h2>十五の志から、七十の自在まで</h2><p class="lead">為政篇の有名な回想と、伝記上のできごとを並べました。年代は主に『史記』にもとづく目安で、諸説あります。</p><div id="ag"></div><ol id="ev"></ol></section>
 <style>
 #bk{width:100%;border-collapse:collapse}#bk td,#bk th{text-align:left;padding:12px 12px 12px 0;border-top:1px solid var(--line);vertical-align:baseline;font-weight:400}#bk th{color:var(--sub);font-size:14px}#bk .m{font-size:20px;white-space:nowrap}#bk button{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px}.pr{display:block;width:110px;height:9px;background:var(--line);border-radius:2px;overflow:hidden}.pr i{display:block;height:100%;background:var(--shu)}#bk a{display:inline-block;padding:4px 10px 4px 0;white-space:nowrap}
 @media(max-width:760px){#bk thead{display:none}#bk tr{display:grid;grid-template-columns:5em minmax(0,1fr);border-top:1px solid var(--line);padding:12px 0}#bk td{border:0;padding:2px 0}#bk td:nth-child(n+3){grid-column:2}}
 </style>
-<section class="band" id="books"><h2>二十篇の案内</h2><p class="lead">各篇の性格と、参照元の通読ページへの入口です。棒は、詳解で「*」印の付いた項目の割合を示します。</p><table id="bk"><thead><tr><th>篇<th>どんな篇か<th>項目<th>*印の割合<th>参照元で通読</tr></thead><tbody></tbody></table></section>
-<section class="band soft" id="about"><h2>この地図について</h2>
+<section class="band soft" id="books"><h2>二十篇の案内</h2><p class="lead">各篇の性格と、参照元の通読ページへの入口です。棒は、詳解で「*」印の付いた項目の割合を示します。</p><table id="bk"><thead><tr><th>篇<th>どんな篇か<th>項目<th>*印の割合<th>参照元で通読</tr></thead><tbody></tbody></table></section>
+<section class="band" id="about"><h2>この地図について</h2>
 <p class="lead" style="color:inherit">章の区切り、番号、見出し、印は、九去堂さんの<a href="https://hayaron.kyukyodo.work/category/syokai">『論語』全文・現代語訳「論語詳解・語釈・現代語訳」</a>（©九去堂）に従いました。同サイトは一章を複数の記事に分けることがあるため、499章が519項目になっています。</p>
-<h3>要旨と分類</h3><p style="margin:8px 0 24px">各章の要旨は、一般的な読み方にもとづいてこのページのために書いた短文です。参照元の訳とは解釈が異なる章があります。話題は一項目につき一つに割り当てたので、別の分け方もできます。人物は、その章で語る人・問う人・評される人を拾いました。生成AIで作成しているため、引用や学習に使うときは詳解記事で確かめてください。</p>
+<h3>要旨と分類</h3><p style="margin:8px 0 24px">各章の要旨は、一般的な読み方にもとづいてこのページのために書いた短文です。参照元の訳とは解釈が異なる章があります。話題は一項目につき一つに割り当てたので、別の分け方もできます。相関図の関係は、本文のほか『史記』などの伝承も含みます。人物は、その章で語る人・問う人・評される人を拾いました。生成AIで作成しているため、引用や学習に使うときは詳解記事で確かめてください。</p>
 <h3>「’」「°」「*」の印</h3><p style="margin:8px 0">参照元の記事タイトルの末尾に付く記号です。凡例・サイトマップ・序の記事を確認しましたが、意味の説明は見つかりませんでした。「*」の章には、要約で「後世の創作」とされるものが多く見られます。ただし例外もあり、「°」には史実を疑えないとされた章（第74章）と、創作とされた章（第77章）の両方があります。真偽の判定ではなく、詳解を読むときの手がかりとしてお使いください。</p>
 <p class="sm" style="margin-top:24px">非公式のまとめページです。Created by RinK</p></section>
 <script type="text/plain" id="data">
@@ -653,10 +663,117 @@ $('sc').innerHTML=S.map(([h,a])=>`<div><h3>${h}</h3>${a.map(([n,k])=>{const d=by
 // 人物
 const P=[['弟子',{子路:'名は由。率直で勇敢、孔子に遠慮なく反論する',子貢:'名は賜。弁舌と商才に優れ、先生を弁護し続けた',子張:'名は師。志が高く、少しやり過ぎる',顔回:'字は子淵。学問好きの筆頭。若くして亡くなる',子夏:'名は商。文献の学に優れ、次の世代を育てた',冉有:'名は求。政務の達人。季氏に仕えて叱られる',曽子:'名は参。孝と反省の人。「忠恕」を語る',子游:'名は偃。礼楽で小さな町を治めた',冉雍:'字は仲弓。君主の器と評された',樊遅:'名は須。素朴な質問を重ねる',公西赤:'字は子華。儀礼と外交が得意',有若:'有子とも。孝悌と和を説く',宰我:'名は予。弁が立ち、昼寝で叱られる',閔子騫:'孝行で寡黙。権力者への仕官を断る'}],['権力者と古人',{季氏:'魯の実権を握る家老の家。越権を批判される',季康子:'季氏の当主。政治や人材を孔子に問う',哀公:'孔子晩年の魯の君主',舜:'堯から位を譲られた伝説の聖王',管仲:'斉の名宰相。評価は章によって分かれる',伯夷叔斉:'節を守って餓えた兄弟'}]],mx=PC.子路;
 $('pp').innerHTML=P.map(([h,o])=>`<h3>${h}</h3>`+Object.keys(o).sort((a,b)=>PC[b]-PC[a]).map(p=>`<button type="button" data-p="${p}"><span class="m">${p}</span><span>${o[p]}</span><em>${PC[p]}</em><u style="width:${PC[p]/mx*100}%"></u></button>`).join('')).join('');$('pp').onclick=e=>{const b=e.target.closest('button');if(b)go({p:b.dataset.p})};
+// 相関図
+const RT={師:['師弟','var(--g0)'],家:['家族','light-dark(#a86a00,#ecbd55)'],主:['主従・継承','var(--g2)'],評:['敬意・評価','var(--g3)'],対:['対立・批判','var(--g1)'],友:['交友・問答','var(--sub)']};
+const Z=[[['孔子の門人',[['徳行（人格）','顔回 閔子騫 冉耕 冉雍'],['言語（弁舌）','宰我 子貢'],['政事（政務）','冉有 子路'],['文学（古典）','子游 子夏'],['そのほかの弟子','曽子 子張 有若 樊遅 公西赤 原憲 司馬牛 子羔 公冶長 南容 漆雕開 宓子賤 顔路 曽皙 陳亢'],['孫弟子','陽膚']]]],[['仰ぎ、論じた古人',[['','堯 舜 禹 周公 伯夷叔斉 桓公 管仲 子産']]],['孔子と家',[['','孔子 伯魚']]],['世を避けた人・旧友',[['','接輿 長沮桀溺 原壤']]]],[['魯の権力者',[['君主','定公 哀公'],['家老の三家','季氏 季康子 孟懿子 孟武伯 叔孫武叔'],['家老の周辺','陽貨 公山弗擾 公伯寮']]],['諸国の人',[['斉','景公 晏嬰'],['衛','霊公 南子 蘧伯玉'],['楚・宋・晋','葉公 桓魋 仏肸']]]]];
+// 人|人|種類|説明|章|伝承なら1
+const RE=`孔子|顔回|師|最も期待した弟子。早い死を嘆く|121,261
+孔子|閔子騫|師|孝行ぶりと的確な発言を褒める|257,266
+孔子|冉耕|師|重い病の床を見舞い、手を取る|127
+孔子|冉雍|師|君主の座にもつける器と評す|120A,280
+孔子|宰我|師|昼寝や三年の喪をめぐって叱る|101,455
+孔子|子貢|師|弁舌の弟子。先生を太陽と月にたとえて守る|15,495
+孔子|冉有|師|政務の才を認めるが、増税への加担を責める|129,269
+孔子|子路|師|遠慮なくぶつかり合う、付き合いの深い弟子|98,267
+孔子|子游|師|小さな町での音楽の教育を喜ぶ|23,438
+孔子|子夏|師|詩を語り合い、君子の学者になれと励ます|48,130
+孔子|曽子|師|「わが道は一貫する」と伝える|81
+孔子|子張|師|やり過ぎを指摘しつつ、政治や仁を説く|268,440
+孔子|有若|師|論語には二人の直接の問答がない|2,12
+孔子|樊遅|師|仁と知を何度も問う|139,300
+孔子|公西赤|師|儀礼と外交の才を認める|99,122A
+孔子|原憲|師|恥とは何かを問う|122B,333
+孔子|司馬牛|師|仁と君子を問う|281,282
+孔子|子羔|師|「愚直」と評す|270,277
+孔子|漆雕開|師|仕官をためらう慎重さを喜ぶ|97
+孔子|宓子賤|師|「君子だ」と褒める|94
+孔子|公冶長|師|無実の罪で獄にいたと認める|93
+孔子|南容|師|言葉を慎む人柄を褒める|258,338
+孔子|顔路|師|息子の外棺を求められ、断る|260
+孔子|曽皙|師|春の水辺で遊ぶという志に賛成する|278C
+孔子|陳亢|師|弟子とする説と、しない説がある|10,433|1
+曽子|陽膚|師|裁判官になる弟子に、民を哀れめと教える|490
+孔子|伯魚|家|父と息子。詩と礼を学べと教える|433,444
+孔子|公冶長|家|娘の夫|93
+孔子|南容|家|兄の娘の夫|93,258
+顔路|顔回|家|父と息子。ともに孔子の弟子|260
+曽皙|曽子|家|父と息子。ともに孔子の弟子とされる|278C|1
+司馬牛|桓魋|家|兄弟とされる。「私だけ兄弟がいない」と嘆く背景|283|1
+孟懿子|孟武伯|家|父と息子。どちらも孝を問う|21,22|1
+季氏|季康子|家|季氏の当主|269,295
+霊公|南子|家|君主と夫人|145|1
+堯|舜|主|天下を譲る|497A
+舜|禹|主|天下を譲る|497A
+桓公|管仲|主|覇者と宰相|349,350
+景公|晏嬰|主|君主と宰相|108|1
+定公|孔子|主|君臣のあり方を問い、孔子を登用した|59,317
+季氏|冉有|主|家老の執事として仕える|269,421A
+季氏|子路|主|家老に仕える|370,421A
+季氏|冉雍|主|執事になり、人材登用を問う|304
+季氏|陽貨|主|家臣が主家の実権を握る|435|1
+孔子|堯|評|天を手本にした聖王と讃える|203
+孔子|舜|評|何もせず世を治めたと讃える|202,383
+孔子|禹|評|治水に尽くし、難点がないと讃える|205
+孔子|周公|評|夢に見るほど慕う|152
+孔子|伯夷叔斉|評|仁を求めて仁を得た兄弟|114,161
+孔子|管仲|評|器は小さいが、功績は仁。評価が分かれる|62,350
+孔子|子産|評|君子の四つの道を備えた政治家|107,342
+孔子|晏嬰|評|長く付き合っても敬意を失わない|108
+孔子|蘧伯玉|評|出処進退の巧みな君子|358,385
+子貢|顔回|評|「一を聞いて十を知る」と、かなわなさを認める|100
+曽子|顔回|評|できるのに人に尋ねた友。顔回のことと解される|189|1
+子路|子羔|評|町の長に推し、孔子に叱られる|277
+孔子|季氏|対|天子の舞や祭りをまねる越権に憤る|41,46
+孔子|叔孫武叔|対|孔子の悪口を言う|495
+子貢|叔孫武叔|対|先生への悪口に反論する|494,495
+孔子|桓魋|対|宋で孔子を襲おうとした人物|169
+公伯寮|子路|対|子路を季氏に中傷する|370
+閔子騫|季氏|対|仕官の誘いをきっぱり断る|126
+子路|南子|対|先生と夫人の面会に怒る|145
+曽子|子張|対|「共に仁を行いにくい」と評す|487
+子游|子張|対|「まだ仁ではない」と評す|486
+子夏|子張|対|友の選び方で意見が分かれる|474
+子游|子夏|対|教育の順序で意見が分かれる|483
+子貢|陳亢|友|孔子は本当に偉いのか、と尋ねられる|10,496
+陳亢|伯魚|友|息子だけ特別に教わったかと尋ねる|433
+司馬牛|子夏|友|「四海の内はみな兄弟」と慰める|283
+樊遅|子夏|友|先生の言葉の意味を教わる|300
+子路|冉有|友|同じ問いに、正反対の答えをもらう|274
+孔子|哀公|友|人材や弟子について問われる|35,121
+孔子|季康子|友|政治を問われ「政とは正」と答える|295,297
+孔子|孟懿子|友|孝を問われる。弟子とする伝承もある|21
+孔子|孟武伯|友|孝や弟子の才能を問われる|22,99
+有若|哀公|友|税を軽くするよう説く|287
+宰我|哀公|友|社の木の意味を答え、失言とされる|61
+孔子|陽貨|友|強引に仕官を勧められる|435
+孔子|公山弗擾|友|反乱の拠点から招かれる|439
+孔子|仏肸|友|招かれて心が動き、子路に止められる|441
+孔子|景公|友|政治を問われるが、登用はされない|289,463
+孔子|霊公|友|戦の陣立てを問われ、国を去る|380A
+孔子|南子|友|面会し、弟子の怒りを買う|145
+孔子|葉公|友|政治と正直さを論じる|318,320
+子路|葉公|友|先生の人柄を尋ねられ、答えられない|165
+孔子|接輿|友|歌で忠告され、話そうとするが逃げられる|465
+孔子|長沮桀溺|友|渡し場を尋ねさせ、世を避けよと言われる|466A
+子路|長沮桀溺|友|使いに出て、皮肉を言われる|466A,466B
+孔子|原壤|友|幼なじみ。行儀の悪さを叱る|378`.split('\n').map(l=>{const[a,b,t,x,c,z]=l.split('|');return{a,b,t,x,c:c.split(','),z}});
+let rs='',ry='師',rx=false;const net=$('net');
+$('rt').innerHTML=`<button type="button" data-y="">すべて</button>`+Object.entries(RT).map(([k,v])=>`<button type="button" data-y="${k}"><i style="background:${v[1]}"></i>${v[0]} ${RE.filter(r=>r.t==k).length}</button>`).join('');
+net.innerHTML='<svg aria-hidden="true"></svg>'+Z.map(c=>`<div class="zc">${c.map(([h,g])=>`<div class="zn"><h3>${h}</h3>${g.map(([s,p])=>`${s?`<h4>${s}</h4>`:''}<div class="nd">${p.split(' ').map(n=>`<button type="button" data-n="${n}"${n=='孔子'?' class="ks"':''}>${n}</button>`).join('')}</div>`).join('')}</div>`).join('')}</div>`).join('');
+const NB={};net.querySelectorAll('button').forEach(b=>NB[b.dataset.n]=b);
+const rel=()=>RE.filter(r=>(!ry||r.t==ry)&&(!rs||r.a==rs||r.b==rs));
+const lines=()=>{const o=net.getBoundingClientRect(),r=rel(),pos=n=>{const q=NB[n].getBoundingClientRect();return[q.left-o.left+q.width/2,q.top-o.top+q.height/2]},seen={};
+net.firstChild.innerHTML=r.map(e=>{const[x1,y1]=pos(e.a),[x2,y2]=pos(e.b),k=[e.a,e.b].sort().join(),i=seen[k]=(seen[k]||0)+1,dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1,w=Math.min(46,l*.14)+(i-1)*16,cx=(x1+x2)/2-dy/l*w,cy=(y1+y2)/2+dx/l*w;return`<path d="M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}" style="stroke:${RT[e.t][1]}" stroke-opacity="${!rs&&!ry?.5:.85}"${e.z?' stroke-dasharray="6 5"':''}/>`}).join('')};
+const rdraw=()=>{const r=rel(),on=new Set(r.flatMap(e=>[e.a,e.b]));if(rs)on.add(rs);Object.entries(NB).forEach(([n,b])=>{b.classList.toggle('off',!on.has(n));b.setAttribute('aria-pressed',n==rs)});[...$('rt').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.y==ry));
+$('rn').textContent=(rs?rs+'の':'')+(ry?RT[ry][0]:rs?'関係':'すべての関係')+`：${r.length}件`;$('rc').hidden=!PC[rs];
+const m=rx?r:r.slice(0,8);$('rl').innerHTML=m.map(e=>`<li><span class="tp" style="color:${RT[e.t][1]}">${RT[e.t][0]}</span><b>${e.a} ― ${e.b}</b>${e.z?' <span class="sm">（後世の伝承・解釈）</span>':''}<br>${e.x}<br>${e.c.map(n=>`<a href="${by(n).u}">第${n}章の詳解</a>`).join('')}</li>`).join('')||'<li>この種類の関係はありません。「すべて」を選ぶと、ほかの関係が見られます。</li>';$('ra').hidden=m.length==r.length;lines()};
+$('rt').onclick=e=>{const b=e.target.closest('button');if(b){ry=b.dataset.y;rx=false;rdraw()}};
+net.onclick=e=>{const n=e.target.dataset.n;if(!n)return;if(rs==n)rs='';else{rs=n;ry=''}rx=false;rdraw()};
+$('ra').onclick=()=>{rx=true;rdraw()};$('rc').onclick=()=>go({p:rs});const rob=new ResizeObserver(lines);rob.observe(net);document.fonts?.ready.then(lines);
 // 生涯
 $('ag').innerHTML=[[15,'学に志す'],[30,'自立する'],[40,'惑わない'],[50,'天命を知る'],[60,'素直に聞ける'],[70,'心のままで正しい']].map(([a,t],i)=>`<div style="padding-top:${12+i*9}px"><b>${a}</b><span>${t}</span></div>`).join('');
 $('ev').innerHTML=[['前551年ごろ','','魯の国に生まれる（前552年説もある）'],['前517年ごろ','35歳前後','内乱の魯を離れて斉へ。韶の音楽に感動する',160],['前501年ごろ','51歳前後','魯で役人に登用され、のちに要職へ進む',59],['前497年ごろ','55歳前後','魯を去り、弟子と諸国をめぐる旅に出る',464],['前489年ごろ','63歳前後','陳と蔡のあたりで食糧が尽きる','380B'],['前484年ごろ','68歳前後','魯に帰国し、教育と古典の整理に専念する',219],['前481年ごろ','71歳前後','最愛の弟子、顔回を失う（時期は諸説ある）',261],['前480年','72歳前後','子路が衛の内乱で命を落とす',265],['前479年','73歳前後','死去。弟子たちが教えを語り継ぐ',495]].map(([y,a,t,n])=>`<li><b>${y}</b><span>${a}</span><span>${t}${n?`<br><a class="sm" href="${by(n).u}">第${n}章：${by(n).g}</a>`:''}</span></li>`).join('');
 // 二十篇
 $('bk').tBodies[0].innerHTML=BK.map((b,i)=>{const a=D.filter(d=>d.b==i),r=a.filter(d=>d.k=='*').length/a.length*100;return`<tr><td class="m">${b[0]}<td>${b[4]}<td><button type="button" data-b="${i}">${a.length}項目</button><td><span class="sm">${Math.round(r)}%</span><span class="pr"><i style="width:${r}%"></i></span><td><a href="${B}koushi01/${b[1]=='gyoetu'?'gyouetu':b[1]}.html">現代語訳</a><a href="${B}kakikudasi/${b[2]}.html">原文・読み下し</a></tr>`}).join('');$('bk').onclick=e=>{const b=e.target.dataset.b;if(b!=null)go({b})};
-const start=d=>{if(d?.st){Object.assign(st,d.st);lim=d.lim}gs();show(d?.cur??19);list()};const hot=window.claude?.hot;hot?.snapshot?.(()=>({st,lim,cur}));hot?.ready?hot.ready(start):start(hot?.data);
+const start=d=>{if(d?.st){Object.assign(st,d.st);lim=d.lim}if(d?.rel)[rs,ry,rx]=d.rel;gs();show(d?.cur??19);list();rdraw()};const hot=window.claude?.hot;hot?.snapshot?.(()=>({st,lim,cur,rel:[rs,ry,rx]}));hot?.ready?hot.ready(start):start(hot?.data);
 }</script></body></html>
